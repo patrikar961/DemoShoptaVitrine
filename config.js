@@ -224,31 +224,22 @@ var BOUTIQUE = {
       label: "En ligne, à la commande",
       emoji: "💳",
       note: "Carte bancaire, paiement sécurisé. Vous êtes débité tout de suite, la commande part aussitôt.",
-      /* Ce qui s'affiche dans le récapitulatif et dans le suivi. */
       recap: "Payé en ligne",
       suivi: "Vous avez réglé cette commande en ligne. Aucun paiement ne vous sera demandé à la livraison."
     },
     especes: {
       actif: true,
       label: "En espèces, à la livraison",
-      emoji: "💵",
+      emoji: "💶",
       note: "Vous réglez au livreur, au moment où vous recevez votre commande.",
       recap: "À régler au livreur",
       suivi: "Prévoyez la somme exacte : le livreur encaisse à la remise de votre commande.",
-      /* Les espèces ne sont possibles que sur une livraison. */
       livraisonSeulement: true
     }
   },
 
   /* -------------------------------------------------------
      ENVOI DE COLIS — le mode postal
-     -------------------------------------------------------
-     Quand le client choisit l'envoi, la livraison locale cesse
-     de s'appliquer et les espèces disparaissent.
-
-     Les frais de port se règlent ici, par tranche de poids.
-     La première tranche dont le « jusqua » couvre le poids
-     s'applique. La dernière sert pour tout ce qui dépasse.
      ------------------------------------------------------- */
   envoi: {
     actif: true,
