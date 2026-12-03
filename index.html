@@ -154,6 +154,61 @@
           <div><label for="cVille">Ville</label>
             <input id="cVille" name="ville" type="text" required autocomplete="address-level2"></div>
         </div>
+
+        <!-- =================================================
+             COMMENT RECEVOIR SA COMMANDE
+             Deux cartes : livraison locale, ou envoi de colis.
+             Le choix du paiement se regle juste apres, parce
+             que les especes n'ont pas le meme sort selon le
+             mode choisi.
+             ================================================= -->
+        <div class="form__bloc" id="blocAcheminement">
+          <span class="form__bloc-titre">Comment recevoir votre commande</span>
+          <div class="choix" id="choixAcheminement" role="radiogroup" aria-label="Comment recevoir votre commande">
+            <button class="choix__option" type="button" role="radio" data-acheminement="livraison" aria-checked="true">
+              <span class="choix__ico" aria-hidden="true">&#128666;</span>
+              <span class="choix__txt">
+                <b>Livraison</b>
+                <small id="acheminementLivraisonNote">Chez vous, dans la zone desservie.</small>
+              </span>
+            </button>
+            <button class="choix__option" type="button" role="radio" data-acheminement="envoi" aria-checked="false">
+              <span class="choix__ico" aria-hidden="true">&#9992;&#65039;</span>
+              <span class="choix__txt">
+                <b>Envoi de colis</b>
+                <small id="acheminementEnvoiNote">Partout en France et en Europe. Paiement en ligne obligatoire.</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =================================================
+             COMMENT PAYER
+             Deux cartes. Celle des especes disparait
+             toute seule quand un envoi est choisi : on
+             n'encaisse pas des especes a distance.
+             ================================================= -->
+        <div class="form__bloc" id="blocPaiement">
+          <span class="form__bloc-titre">Comment payer</span>
+          <div class="choix" id="choixPaiement" role="radiogroup" aria-label="Comment payer">
+            <button class="choix__option" type="button" role="radio" data-paiement="ligne" aria-checked="true">
+              <span class="choix__ico" aria-hidden="true">&#128179;</span>
+              <span class="choix__txt">
+                <b>En ligne, &agrave; la commande</b>
+                <small>Carte bancaire, paiement s&eacute;curis&eacute;. Vous &ecirc;tes d&eacute;bit&eacute; tout de suite.</small>
+              </span>
+            </button>
+            <button class="choix__option" type="button" role="radio" data-paiement="especes" aria-checked="false">
+              <span class="choix__ico" aria-hidden="true">&#128182;</span>
+              <span class="choix__txt">
+                <b>En esp&egrave;ces, &agrave; la livraison</b>
+                <small>Vous r&eacute;glez au livreur, au moment o&ugrave; vous recevez votre commande.</small>
+              </span>
+            </button>
+          </div>
+          <p class="choix__note" id="paiementNote" hidden></p>
+        </div>
+
         <div class="form__row form__row--telegram">
           <label for="cTelegram">Telegram <span class="form__facultatif">facultatif</span></label>
           <input id="cTelegram" name="telegram" type="text" inputmode="numeric"
@@ -246,7 +301,7 @@
       <h2 class="bloc__titre">En bref</h2>
       <div class="liste">
         <div class="liste__item">
-          <span class="liste__ico" aria-hidden="true">&#128757;</span>
+          <span class="liste__ico" aria-hidden="true">&#128666;</span>
           <span class="liste__txt">Frais de livraison</span>
           <span class="liste__valeur" id="infoFrais">10 &#8364;</span>
         </div>
@@ -272,47 +327,44 @@
         </button>
       </div>
 
-      <h2 class="bloc__titre">&#128757; Livraison</h2>
+      <h2 class="bloc__titre">&#128666; Livraison</h2>
       <div class="bloc__corps" data-infos-bloc="infoLivraison">
         <p>Vos horaires et votre delai de livraison.</p>
         <p class="bloc__zone" id="infoZone">Lyon et alentours.</p>
       </div>
 
+      <h2 class="bloc__titre">&#9992;&#65039; Envoi de colis</h2>
+      <div class="bloc__corps" data-infos-bloc="infoEnvoi">
+        <p>Vous n'&ecirc;tes pas &agrave; c&ocirc;t&eacute; ? Vos produits partent
+        par la poste, <strong>partout en France et en Europe</strong>.</p>
+        <ul class="precisions">
+          <li><b>France m&eacute;tropolitaine</b> &mdash; 48 &agrave; 72 h</li>
+          <li><b>Europe</b> &mdash; 3 &agrave; 5 jours ouvr&eacute;s</li>
+          <li><b>Frais de port</b> &mdash; calcul&eacute;s au poids, au moment de la commande</li>
+          <li><b>Paiement en ligne obligatoire</b> &mdash; un envoi ne peut pas &ecirc;tre r&eacute;gl&eacute; &agrave; la r&eacute;ception</li>
+        </ul>
+      </div>
+
       <h2 class="bloc__titre">&#128179; Paiement</h2>
       <div class="bloc__corps" data-infos-bloc="infoPaiement">
-        <p>Espèce à la livraison.</p>
-      </div>
-
-      <h2 class="bloc__titre">&#129514; Qualite</h2>
-      <div class="bloc__corps" data-infos-bloc="infoQualite">
-        <p>Tous nos produits sont analysés en laboratoire. Taux de THC inferieur à 0,3.</p>
-      </div>
-
-      <h2 class="bloc__titre">&#128274; V&#233;rification nouveau client</h2>
-      <div class="bloc__corps" data-infos-bloc="infoVerif">
-        <p><b>&#128075; La famille, on s&#233;curise nos livreurs.</b></p>
-
-        <p>Pour renforcer la s&#233;curit&#233; de nos clients et de nos livreurs, une
-        v&#233;rification d'identit&#233; est pr&#233;vue avant toute premi&#232;re commande.</p>
-
-        <p class="verif__etape"><span class="verif__tag">&#129464; &Eacute;tape 1</span>
-        <span>Pr&#233;sentation du recto d'une pi&#232;ce d'identit&#233;.</span></p>
-
-        <p class="verif__etape"><span class="verif__tag">&#129331; &Eacute;tape 2</span>
-        <span>Un selfie permettant de v&#233;rifier l'identit&#233;.</span></p>
-
-        <p>&#9989; Une fois la v&#233;rification effectu&#233;e, votre demande pourra &#234;tre examin&#233;e.</p>
-
-        <p class="verif__alerte">&#9888;&#65039; <b>Important</b> &mdash; ne publiez jamais vos
-        documents personnels dans un groupe public. Tout envoi doit passer par notre
-        contact priv&#233;.</p>
-
-        <p>&#128274; La suppression de vos donn&#233;es est imm&#233;diate apr&#232;s v&#233;rification.</p>
-
-        <p>&#129309; Merci pour votre compr&#233;hension et votre confiance.</p>
-
-        <a class="btn btn--accent verif__bouton" href="https://t.me/VOTRE_CONTACT"
-           target="_blank" rel="noopener">&#128172; Envoyer mes documents</a>
+        <p>Deux fa&ccedil;ons de r&eacute;gler, vous choisissez :</p>
+        <ul class="precisions precisions--choix">
+          <li>
+            <b>&#128179; En ligne, &agrave; la commande</b>
+            <span>Carte bancaire, paiement s&eacute;curis&eacute;. Vous &ecirc;tes
+            d&eacute;bit&eacute; tout de suite, la commande part aussit&ocirc;t.</span>
+          </li>
+          <li>
+            <b>&#128182; En esp&egrave;ces, &agrave; la livraison</b>
+            <span>Vous r&eacute;glez au livreur, au moment o&ugrave; vous recevez
+            votre commande. Disponible pour la livraison uniquement.</span>
+          </li>
+        </ul>
+        <p class="bloc__note-paiement">
+          &#9992;&#65039; Pour un <strong>envoi de colis</strong>, seule
+          l'option en ligne est possible &mdash; nous ne pouvons pas encaisser
+          des esp&egrave;ces &agrave; distance.
+        </p>
       </div>
 
       <h2 class="bloc__titre">&#128205; Nous trouver</h2>
@@ -470,6 +522,5 @@
   <script src="carrousel.js"></script>
   <script src="adresse.js"></script>
   <script src="son.js"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5a11dbdd0c3241f1ad5020fdefbeae31","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
