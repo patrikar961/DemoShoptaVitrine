@@ -1,1 +1,22 @@
-PLACEHOLDER
+/* =========================================================
+   BOUTIQUE
+   Feuille de style. Toutes les couleurs viennent des
+   variables posées par app.js depuis config.js.
+   ========================================================= */
+
+:root {
+  --fond:    #0a0a0f;
+  --carte:   #141419;
+  --texte:   #ffffff;
+  --doux:    #a9b0bd;
+  --accent:  #d4f24a;
+  --accent-texte: #14170a;
+  --bordure: rgba(255,255,255,.10);
+
+  --titre: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --corps: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --r: 16px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --marge: clamp(1.1rem, 5vw, 3rem);
+}
