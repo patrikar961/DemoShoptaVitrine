@@ -3116,3 +3116,127 @@ input, textarea, [contenteditable] {
   flex: 0 0 auto;
   color: var(--accent); font-size: 1.3rem; line-height: 1;
 }
+/* =========================================================
+   CHOIX — les cartes du formulaire de commande
+   Deux blocs : comment recevoir, comment payer.
+   ========================================================= */
+
+.form__bloc {
+  margin: 1.6rem 0 0;
+}
+
+.form__bloc-titre {
+  display: block;
+  margin-bottom: .7rem;
+  font-family: var(--titre);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--doux);
+}
+
+.choix {
+  display: grid;
+  gap: .6rem;
+}
+
+/* ---- Une option ---- */
+.choix__option {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  width: 100%;
+  padding: .95rem 1rem;
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--r);
+  background: var(--carte);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color .25s var(--ease), background .25s var(--ease);
+}
+
+.choix__option:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* L'option retenue : contour d'accent, fond à peine teinté. */
+.choix__option[aria-checked="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--carte));
+}
+
+/* ---- L'icône ---- */
+.choix__ico {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.choix__option[aria-checked="true"] .choix__ico {
+  background: var(--accent);
+}
+
+/* ---- Le texte ---- */
+.choix__txt {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  min-width: 0;
+}
+
+.choix__txt b {
+  font-family: var(--titre);
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.choix__txt small {
+  font-size: .84rem;
+  line-height: 1.45;
+  color: var(--doux);
+}
+
+/* ---- L'option masquée (espèces sur un envoi) ---- */
+.choix__option[hidden] {
+  display: none !important;
+}
+
+/* ---- La note sous le bloc paiement ---- */
+.choix__note {
+  margin: .8rem 0 0;
+  padding: .7rem .9rem;
+  border-left: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  font-size: .86rem;
+  line-height: 1.5;
+  color: var(--doux);
+}
+
+/* ---- Sur petit écran ---- */
+@media (max-width: 520px) {
+  .choix__option {
+    padding: .85rem .9rem;
+    gap: .75rem;
+  }
+  .choix__ico {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.1rem;
+    border-radius: 11px;
+  }
+  .choix__txt b { font-size: .94rem; }
+  .choix__txt small { font-size: .81rem; }
+}
