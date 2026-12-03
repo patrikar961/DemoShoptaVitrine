@@ -74,7 +74,7 @@ var BOUTIQUE = {
   etapes: [
     { cle: "attente",   label: "Commande reçue",         emoji: "⏳", texte: "Nous avons bien reçu votre commande." },
     { cle: "preparee",  label: "En préparation",         emoji: "🚀", texte: "Votre commande est en cours de préparation." },
-    { cle: "tournee",   label: "En tournée de livraison", emoji: "🛵", texte: "Votre commande a quitté la boutique." },
+    { cle: "tournee",   label: "En tournée de livraison", emoji: "🚚", texte: "Votre commande a quitté la boutique." },
     { cle: "route",     label: "En route vers vous",     emoji: "🎯", texte: "Le livreur arrive dans quelques minutes." },
     { cle: "livree",    label: "Livrée",                 emoji: "✅", texte: "Commande livrée. Merci !" }
   ],
@@ -200,6 +200,90 @@ var BOUTIQUE = {
   seuil: 100,
   minimum: 50
 },
+
+  /* =======================================================
+     PAIEMENT — les deux façons de régler
+     -------------------------------------------------------
+     DEUX MODES, décidés par le commerçant ici.
+
+     ligne   : carte bancaire, à la commande. Toujours possible.
+     especes : réglé au livreur, au moment de la remise.
+
+     « especes.livraisonSeulement: true » veut dire que ce mode
+     n'est proposé QUE pour une livraison. Pour un envoi de
+     colis, on ne peut pas encaisser des espèces à distance :
+     le site masque alors l'option tout seul.
+
+     Pour retirer un mode, mettez « actif: false ». Le site
+     s'adapte : s'il n'en reste qu'un, il est coché d'office et
+     le client n'a plus rien à choisir.
+     ======================================================= */
+  paiement: {
+    ligne: {
+      actif: true,
+      label: "En ligne, à la commande",
+      emoji: "💳",
+      note: "Carte bancaire, paiement sécurisé. Vous êtes débité tout de suite, la commande part aussitôt.",
+      /* Ce qui s'affiche dans le récapitulatif et dans le suivi. */
+      recap: "Payé en ligne",
+      suivi: "Vous avez réglé cette commande en ligne. Aucun paiement ne vous sera demandé à la livraison."
+    },
+    especes: {
+      actif: true,
+      label: "En espèces, à la livraison",
+      emoji: "💵",
+      note: "Vous réglez au livreur, au moment où vous recevez votre commande.",
+      recap: "À régler au livreur",
+      suivi: "Prévoyez la somme exacte : le livreur encaisse à la remise de votre commande.",
+      /* Les espèces ne sont possibles que sur une livraison. */
+      livraisonSeulement: true
+    }
+  },
+
+  /* -------------------------------------------------------
+     ENVOI DE COLIS — le mode postal
+     -------------------------------------------------------
+     Quand le client choisit l'envoi, la livraison locale cesse
+     de s'appliquer et les espèces disparaissent.
+
+     Les frais de port se règlent ici, par tranche de poids.
+     La première tranche dont le « jusqua » couvre le poids
+     s'applique. La dernière sert pour tout ce qui dépasse.
+     ------------------------------------------------------- */
+  envoi: {
+    actif: true,
+    label: "Envoi de colis",
+    emoji: "✈️",
+    note: "Partout en France et en Europe. Paiement en ligne obligatoire.",
+    zones: [
+      {
+        cle: "france",
+        label: "France métropolitaine",
+        delai: "48 à 72 h",
+        poidsInclus: 2,
+        tranches: [
+          { jusqua: 0.5, prix: 5.90 },
+          { jusqua: 1,   prix: 7.90 },
+          { jusqua: 2,   prix: 9.90 },
+          { jusqua: 5,   prix: 14.90 },
+          { jusqua: 99,  prix: 19.90 }
+        ]
+      },
+      {
+        cle: "europe",
+        label: "Europe",
+        delai: "3 à 5 jours ouvrés",
+        poidsInclus: 2,
+        tranches: [
+          { jusqua: 0.5, prix: 9.90 },
+          { jusqua: 1,   prix: 13.90 },
+          { jusqua: 2,   prix: 17.90 },
+          { jusqua: 5,   prix: 24.90 },
+          { jusqua: 99,  prix: 34.90 }
+        ]
+      }
+    ]
+  },
 
   /* -------------------------------------------------------
      NOTIFICATIONS — adresses des fonctions serveur
