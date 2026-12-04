@@ -1,0 +1,125 @@
+/* =============================================================
+   PATCH-STYLES — finitions ajoutees PAR-DESSUS style.css
+   Ce fichier n'enleve rien : il ne fait qu'ajouter des regles.
+   Pour revenir en arriere : retirer le <link> dans index.html.
+   style.css reste intact dans tous les cas.
+   ============================================================= */
+
+/* ---- 1. Bandeau DEMO : lisible, detache, dans le flux ---- */
+.bandeau-demo,
+.demo-bandeau,
+.entete-demo {
+  position: relative;
+  z-index: 5;
+  margin: 0 auto 1.4rem;
+  padding: .85rem 1.25rem;
+  max-width: 640px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  background: linear-gradient(105deg,
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    color-mix(in srgb, var(--accent) 6%, transparent));
+  box-shadow: 0 14px 34px -20px rgba(0,0,0,.9);
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: clamp(.82rem, 2.4vw, .95rem);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--accent);
+}
+.bandeau-demo small,
+.demo-bandeau small,
+.entete-demo small {
+  display: block;
+  margin-top: .3rem;
+  font-family: var(--corps);
+  font-weight: 400;
+  font-size: .76rem;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--doux);
+}
+
+/* ---- 2. Bouton espace de gestion : mis en evidence ---- */
+.btn-gestion,
+.bouton-gestion,
+.gestion-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: .8rem 1.4rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: .86rem;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .3s var(--ease), color .3s var(--ease),
+              transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.btn-gestion:hover,
+.bouton-gestion:hover,
+.gestion-btn:hover {
+  background: var(--accent);
+  color: var(--accent-texte);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -14px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.btn-gestion:focus-visible,
+.bouton-gestion:focus-visible,
+.gestion-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---- 3. Rythme vertical des blocs ---- */
+#vues > .vue > section + section { margin-top: 2.2rem; }
+#vues .section-head:first-child { margin-top: 0; }
+
+/* ---- 4. Infos : listes et sous-titres qui respirent ---- */
+.infos ul li + li { margin-top: .55rem; }
+.infos h3 {
+  margin: 1.6rem 0 .7rem;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.infos h3:first-child { margin-top: 0; }
+
+/* ---- 5. Cartes : detachement leger du fond ---- */
+.produit,
+.fiche,
+.infos > section,
+.choix {
+  box-shadow: 0 10px 28px -22px rgba(0,0,0,.85);
+}
+
+/* ---- 6. Bloc paiement / livraison : lisibilite ---- */
+.choix { padding: 1.15rem 1.2rem; }
+.choix__option { padding: .95rem 1.05rem; border-radius: 13px; }
+.choix__txt small { line-height: 1.45; }
+.choix__note {
+  margin-top: .9rem;
+  padding: .75rem .95rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  font-size: .82rem;
+  color: var(--doux);
+}
+
+/* ---- 7. Confort mobile ---- */
+@media (max-width: 560px) {
+  .bandeau-demo, .demo-bandeau, .entete-demo {
+    font-size: .78rem;
+    padding: .75rem 1rem;
+  }
+  .btn-gestion, .bouton-gestion, .gestion-btn { width: 100%; }
+  #vues .section-head { margin-top: 1.7rem; }
+}
