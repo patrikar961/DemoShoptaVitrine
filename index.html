@@ -14,10 +14,9 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="stylesheet" href="style.css">
 
-    <style>
-    /* Le bandeau DEMO est une bande fine, sobre et pro.
-       On reserve sa hauteur exacte pour que rien ne passe dessous. */
-    :root { --h-bandeau: 46px; }
+     <style>
+    /* Bandeau DEMO : bande fine, sobre et pro. */
+    :root { --h-bandeau: 40px; }
     body { padding-top: var(--h-bandeau); }
 
     .demo-cadre {
@@ -30,7 +29,7 @@
       gap: .6rem;
       height: var(--h-bandeau);
       padding: 0 1rem;
-      background: rgba(14,14,20,.92);
+      background: rgba(14,14,20,.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,255,255,.09);
@@ -69,8 +68,16 @@
       color: var(--texte);
       white-space: nowrap;
     }
-    .demo-cadre__texte {
-      display: none;
+    .demo-cadre__texte { display: none; }
+
+    /* ---- L'ACCUEIL RESPIRAIT MAL : on laisse la place au bouton ---- */
+    .intro {
+      height: auto;
+      min-height: calc(100dvh - var(--h-bandeau));
+      overflow: visible;
+      justify-content: flex-start;
+      padding-top: max(1.2rem, 3vh);
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom));
     }
   </style>
 </head>
@@ -79,7 +86,7 @@
   <div class="demo-cadre" role="note">
     <span class="demo-cadre__ligne">
       <span class="demo-cadre__pastille"><i></i> Demo</span>
-      <span class="demo-cadre__titre">Commerce fictif</span>
+      <span class="demo-cadre__titre">Site de démonstration</span>
     </span>
     <span class="demo-cadre__texte">
       Exemple de boutique en ligne. Voici ce &agrave; quoi ressemblerait la v&ocirc;tre.
